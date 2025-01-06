@@ -1,4 +1,6 @@
-Welcome to the charmed-etcd-operator wiki!
+Welcome to the wiki for the charmed etcd operator!
 
-High Availability developer docs:
+# Developer Docs
+
+High Availability:
 * scale up: [workflow](https://github.com/canonical/charmed-etcd-operator/wiki/Scaling-up:-Workflow)
