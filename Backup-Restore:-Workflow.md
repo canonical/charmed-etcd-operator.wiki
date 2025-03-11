@@ -15,8 +15,8 @@ sequenceDiagram
 User ->> User: juju run etcd/leader restore backup-id=xyz
 participant leader unit
 participant non-leader unit
-participant peer unit data
 participant peer app data
+participant peer unit data
 participant s3 storage
 leader unit ->> s3 storage: download snapshot file "xyz"
 leader unit ->> peer app data: "restore_id": "xyz"
@@ -50,7 +50,7 @@ leader unit ->> peer unit data: remove "restore_step"
 non-leader unit ->> peer unit data: remove "restore_step"
 ```
 
-When the restore action is in progress:
+When the restore action is in progress - meaning `restore_step == restore_backup` or `restore_step == start_workload`:
 - the workload on all units must be stopped
 - scaling operations must be deferred
 - secret changes must be deferred
