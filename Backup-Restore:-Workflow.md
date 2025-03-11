@@ -8,6 +8,9 @@ leader unit ->> s3 storage: upload snapshot file
 ```
 While the backup action is in progress, the etcd workload on the leader unit can continue to operate.
 
+***
+
+
 **Restore:**
 
 ```mermaid
