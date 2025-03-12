@@ -35,8 +35,10 @@ non-leader unit ->> non-leader unit: stop workload
 leader unit ->> peer unit data: "restore_step": "stop_workload"
 non-leader unit ->> peer unit data: "restore_step": "stop_workload"
 leader unit ->> peer app data: "restore_instruction": "restore_backup"
+leader unit ->> leader unit: purge data directory
 leader unit ->> leader unit: etcdutl snapshot restore
 peer app data ->> non-leader unit: peer relation changed
+non-leader unit ->> non-leader unit: purge data directory
 non-leader unit ->> non-leader unit: etcdutl snapshot restore
 leader unit ->> peer unit data: "restore_step": "restore_backup"
 non-leader unit ->> peer unit data: "restore_step": "restore_backup"
